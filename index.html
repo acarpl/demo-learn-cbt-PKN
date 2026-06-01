@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAT PKN Kelas 8 – Media Pembelajaran Interaktif</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Nunito (body) + Baloo 2 (display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ====================================================
+       GLOBAL RESET & VARIABLES
+    ==================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --clr-primary:   #4f46e5; /* Indigo 600  */
+      --clr-secondary: #10b981; /* Emerald 500 */
+      --clr-accent:    #f59e0b; /* Amber 400   */
+      --clr-bg:        #f1f5f9; /* Slate 100   */
+      --clr-card:      #ffffff;
+      --clr-text:      #1e293b; /* Slate 800   */
+      --clr-muted:     #64748b; /* Slate 500   */
+      --font-display:  'Baloo 2', cursive;
+      --font-body:     'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--clr-bg);
+      color: var(--clr-text);
+      min-height: 100vh;
+    }
+
+    /* ====================================================
+       HEADER HERO GRADIENT
+    ==================================================== */
+    .hero-gradient {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0f766e 100%);
+    }
+
+    /* ====================================================
+       TAB NAVIGATION
+    ==================================================== */
+    .tab-btn {
+      font-family: var(--font-body);
+      font-weight: 700;
+      transition: all .25s ease;
+      border-bottom: 3px solid transparent;
+    }
+    .tab-btn.active {
+      border-bottom-color: var(--clr-accent);
+      color: var(--clr-primary);
+      background: white;
+    }
+
+    /* ====================================================
+       FLASHCARD FLIP (3D CSS)
+    ==================================================== */
+    .card-scene {
+      perspective: 900px;
+      width: 100%;
+      max-width: 600px;
+      height: 280px;
+      margin: 0 auto;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform .7s cubic-bezier(.4,2,.6,1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(79,70,229,.15);
+    }
+    .card-front {
+      background: linear-gradient(145deg, #4f46e5, #7c3aed);
+      color: white;
+    }
+    .card-back {
+      background: linear-gradient(145deg, #059669, #0f766e);
+      color: white;
+      transform: rotateY(180deg);
+    }
+    .card-label {
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      opacity: .75;
+      margin-bottom: .5rem;
+    }
+    .card-text {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    /* ====================================================
+       QUIZ OPTIONS
+    ==================================================== */
+    .quiz-option {
+      transition: all .2s ease;
+      cursor: pointer;
+      border: 2px solid #e2e8f0;
+      border-radius: .75rem;
+      padding: .75rem 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      font-weight: 600;
+      background: white;
+    }
+    .quiz-option:hover:not(.disabled) {
+      border-color: var(--clr-primary);
+      background: #eef2ff;
+    }
+    .quiz-option.correct {
+      border-color: #10b981;
+      background: #d1fae5;
+      color: #065f46;
+    }
+    .quiz-option.wrong {
+      border-color: #ef4444;
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .quiz-option.disabled { cursor: not-allowed; }
+
+    /* ====================================================
+       SCROLL BAR THIN
+    ==================================================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; }
+    ::-webkit-scrollbar-thumb { background: #a5b4fc; border-radius: 3px; }
+
+    /* ====================================================
+       BADGE PILL
+    ==================================================== */
+    .badge {
+      display: inline-block;
+      padding: .2rem .65rem;
+      border-radius: 9999px;
+      font-size: .75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    /* ====================================================
+       ESSAY ANSWER TOGGLE ANIMATION
+    ==================================================== */
+    .essay-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .5s ease;
+    }
+    .essay-answer.open {
+      max-height: 600px;
+    }
+
+    /* ====================================================
+       SECTION REVEAL ANIMATION
+    ==================================================== */
+    .fade-in {
+      animation: fadeUp .45s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====================================================
+       SCORE RING
+    ==================================================== */
+    .score-ring-wrap {
+      width: 110px; height: 110px;
+      position: relative;
+    }
+    .score-ring-wrap svg { transform: rotate(-90deg); }
+    .score-ring-text {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-family: var(--font-display);
+    }
+  </style>
+
+  <script>
+    // ====================================================
+    // TAILWIND CUSTOM CONFIG
+    // ====================================================
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Baloo 2', 'cursive'],
+            body:    ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            indigo: { 650: '#4338ca' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="min-h-screen">
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="hero-gradient text-white py-8 px-4 shadow-lg">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="flex justify-center items-center gap-3 mb-2">
+        <!-- Ikon bendera sederhana SVG inline -->
+        <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="8" width="32" height="12" rx="2" fill="#ef4444"/>
+          <rect x="4" y="20" width="32" height="12" rx="2" fill="white"/>
+          <rect x="4" y="8" width="4" height="24" rx="1" fill="#78716c"/>
+        </svg>
+        <h1 class="text-3xl md:text-4xl font-display font-extrabold tracking-tight drop-shadow">
+          ASAT PKN Kelas 8
+        </h1>
+      </div>
+      <p class="text-indigo-200 text-sm md:text-base font-semibold">
+        Bab 4 – Kebudayaan Nasional Indonesia &nbsp;|&nbsp; Kurikulum Merdeka
+      </p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       TAB NAVIGATION
+  ============================================================ -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto flex overflow-x-auto">
+      <button onclick="switchTab('materi')"  id="btn-materi"  class="tab-btn active flex-1 py-4 px-2 text-sm md:text-base text-slate-500">
+        📚 Rangkuman Materi
+      </button>
+      <button onclick="switchTab('flashcard')" id="btn-flashcard" class="tab-btn flex-1 py-4 px-2 text-sm md:text-base text-slate-500">
+        🃏 Flashcard
+      </button>
+      <button onclick="switchTab('latihan')"  id="btn-latihan"  class="tab-btn flex-1 py-4 px-2 text-sm md:text-base text-slate-500">
+        ✏️ Latihan Soal
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       KONTEN UTAMA
+  ============================================================ -->
+  <main class="max-w-4xl mx-auto px-4 py-8">
+
+    <!-- =========================================================
+         TAB 1 – RANGKUMAN MATERI
+    ========================================================= -->
+    <section id="tab-materi" class="fade-in">
+
+      <h2 class="font-display text-2xl font-bold text-indigo-700 mb-6 flex items-center gap-2">
+        📚 Rangkuman Materi – Bab 4
+      </h2>
+
+      <!-- GRID 2 kolom di desktop, 1 di mobile -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- ─── CARD 1: Ciri Khas Budaya Nasional ─────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-indigo-500">
+          <h3 class="font-display font-bold text-indigo-700 text-lg mb-3">
+            🏳️ Ciri Khas Budaya Nasional
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>✔ <strong>Mencerminkan nilai luhur bangsa</strong> – bersumber dari Pancasila dan norma yang hidup di masyarakat.</li>
+            <li>✔ <strong>Kepribadian nasional</strong> – membedakan bangsa Indonesia dari bangsa lain.</li>
+            <li>✔ <strong>Pemersatu bangsa</strong> – menjadi pengikat keberagaman suku, agama, ras, dan budaya.</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD 2: Pengertian Tradisi, Budaya, Kearifan Lokal ─ -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-emerald-500">
+          <h3 class="font-display font-bold text-emerald-700 text-lg mb-3">
+            📖 Tradisi, Budaya & Kearifan Lokal
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>🔹 <strong>Tradisi</strong> – kebiasaan yang diwariskan turun-temurun dalam masyarakat.</li>
+            <li>🔹 <strong>Budaya</strong> – seluruh hasil cipta, rasa, dan karsa manusia dalam kehidupan bermasyarakat.</li>
+            <li>🔹 <strong>Kearifan Lokal</strong> – nilai-nilai kebijaksanaan yang tumbuh dan berkembang di suatu daerah serta mengandung kebaikan bagi kehidupan masyarakat setempat.</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD 3: Bahasa Melayu → Bahasa Indonesia ──────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-amber-500">
+          <h3 class="font-display font-bold text-amber-700 text-lg mb-3">
+            🗣️ Alasan Bahasa Melayu Jadi Bahasa Indonesia
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>✔ Sudah menjadi <strong>lingua franca</strong> (bahasa perhubungan) antarsuku di Nusantara.</li>
+            <li>✔ Memiliki <strong>sistem bahasa yang sederhana</strong>, mudah dipelajari.</li>
+            <li>✔ <strong>Diterima secara sukarela</strong> oleh berbagai suku bangsa tanpa paksaan.</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD 4: Tedhak Siten ──────────────────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-pink-500">
+          <h3 class="font-display font-bold text-pink-700 text-lg mb-3">
+            👣 Upacara Adat Tedhak Siten
+          </h3>
+          <p class="text-sm text-slate-700">
+            <strong>Tedhak Siten</strong> (Turun Tanah) adalah ritual adat Jawa untuk bayi yang baru pertama kali menginjak tanah (usia ±7 bulan). Tujuannya adalah memohon doa agar anak tumbuh mandiri, kuat, dan berbahagia dalam menjalani kehidupan.
+          </p>
+          <div class="mt-2 flex flex-wrap gap-1">
+            <span class="badge bg-pink-100 text-pink-700">Adat Jawa</span>
+            <span class="badge bg-pink-100 text-pink-700">Ritual Bayi</span>
+            <span class="badge bg-pink-100 text-pink-700">Turun Tanah</span>
+          </div>
+        </div>
+
+        <!-- ─── CARD 5: Tradisi Hindu (Bali) ─────────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-orange-500">
+          <h3 class="font-display font-bold text-orange-700 text-lg mb-3">
+            🪷 Tradisi Keagamaan Hindu
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>🔥 <strong>Ngaben</strong> – upacara pembakaran jenazah (kremasi) agar arwah mencapai moksa.</li>
+            <li>🌊 <strong>Melasti</strong> – ritual penyucian diri dan benda sakral di laut/sumber air.</li>
+            <li>🌙 <strong>Nyepi</strong> – Hari Raya Tahun Baru Saka, dirayakan dengan berdiam diri (catur brata penyepian).</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD 6: Nama Lain Gotong Royong ──────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-teal-500">
+          <h3 class="font-display font-bold text-teal-700 text-lg mb-3">
+            🤝 Nama Lain Gotong Royong Daerah
+          </h3>
+          <div class="grid grid-cols-2 gap-1.5 text-sm">
+            <div class="bg-teal-50 rounded-lg p-2"><strong>Nganggung</strong><br/><span class="text-slate-500">Bangka Belitung</span></div>
+            <div class="bg-teal-50 rounded-lg p-2"><strong>Sambatan</strong><br/><span class="text-slate-500">Jawa</span></div>
+            <div class="bg-teal-50 rounded-lg p-2"><strong>Marsialapari</strong><br/><span class="text-slate-500">Mandailing (Sumut)</span></div>
+            <div class="bg-teal-50 rounded-lg p-2"><strong>Huyula</strong><br/><span class="text-slate-500">Gorontalo</span></div>
+            <div class="bg-teal-50 rounded-lg p-2"><strong>Mapalus</strong><br/><span class="text-slate-500">Minahasa</span></div>
+            <div class="bg-teal-50 rounded-lg p-2"><strong>Sabilulungan</strong><br/><span class="text-slate-500">Sunda</span></div>
+          </div>
+        </div>
+
+        <!-- ─── CARD 7: Musyawarah Mufakat ───────────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-violet-500">
+          <h3 class="font-display font-bold text-violet-700 text-lg mb-3">
+            💬 Musyawarah Mufakat
+          </h3>
+          <blockquote class="border-l-4 border-violet-400 pl-4 italic text-slate-700 text-sm mb-2">
+            "Bulat air karena pembuluh, bulat kata karena mufakat."
+          </blockquote>
+          <p class="text-sm text-slate-600">
+            Peribahasa ini menggambarkan bahwa keputusan terbaik dicapai melalui <strong>musyawarah</strong> untuk mencapai <strong>mufakat</strong> (kesepakatan bersama), bukan voting mayoritas semata.
+          </p>
+        </div>
+
+        <!-- ─── CARD 8: Pandangan Ki Hajar Dewantara ──────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-blue-500">
+          <h3 class="font-display font-bold text-blue-700 text-lg mb-3">
+            🎓 Ki Hajar Dewantara & Kebudayaan Nasional
+          </h3>
+          <p class="text-sm text-slate-700">
+            Menurut <strong>Ki Hajar Dewantara</strong>, kebudayaan nasional Indonesia adalah
+            <strong>"puncak-puncak kebudayaan daerah"</strong>. Artinya, kebudayaan nasional
+            merupakan hasil seleksi nilai-nilai terbaik dari seluruh kebudayaan daerah yang ada di Indonesia.
+          </p>
+        </div>
+
+        <!-- ─── CARD 9: Hubungan Budaya Daerah & Nasional ─────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-cyan-500">
+          <h3 class="font-display font-bold text-cyan-700 text-lg mb-3">
+            🔗 Hubungan Budaya Daerah & Nasional
+          </h3>
+          <ul class="text-sm text-slate-700 space-y-1.5">
+            <li>🌱 Budaya daerah adalah <strong>akar dan penopang</strong> budaya nasional.</li>
+            <li>🏔 Budaya nasional tumbuh dari <strong>puncak-puncak budaya daerah</strong>.</li>
+            <li>🔄 Keduanya bersifat <strong>saling melengkapi dan memperkuat</strong>.</li>
+            <li>🛡 Budaya daerah yang beraneka ragam memperkaya <strong>identitas nasional</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD 10: Pasal 32 UUD 1945 ──────────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-red-500">
+          <h3 class="font-display font-bold text-red-700 text-lg mb-3">
+            ⚖️ Pasal 32 UUD 1945
+          </h3>
+          <div class="space-y-2 text-sm text-slate-700">
+            <div class="bg-red-50 rounded-lg p-2">
+              <strong>Ayat (1):</strong> Negara memajukan kebudayaan nasional Indonesia di tengah peradaban dunia dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya.
+            </div>
+            <div class="bg-red-50 rounded-lg p-2">
+              <strong>Ayat (2):</strong> Negara menghormati dan memelihara bahasa daerah sebagai kekayaan budaya nasional.
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── CARD 11: UU No. 5 Tahun 2017 ─────────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-lime-500">
+          <h3 class="font-display font-bold text-lime-700 text-lg mb-3">
+            📜 UU No. 5 Tahun 2017 tentang Pemajuan Kebudayaan
+          </h3>
+          <p class="text-sm text-slate-700">
+            <strong>Pasal 1 Ayat (3)</strong> – Pemajuan Kebudayaan adalah upaya meningkatkan ketahanan budaya dan kontribusi budaya Indonesia di tengah peradaban dunia melalui <strong>perlindungan, pengembangan, pemanfaatan, dan pembinaan</strong> kebudayaan.
+          </p>
+          <div class="mt-2 grid grid-cols-2 gap-1 text-xs">
+            <span class="badge bg-lime-100 text-lime-800">Perlindungan</span>
+            <span class="badge bg-lime-100 text-lime-800">Pengembangan</span>
+            <span class="badge bg-lime-100 text-lime-800">Pemanfaatan</span>
+            <span class="badge bg-lime-100 text-lime-800">Pembinaan</span>
+          </div>
+        </div>
+
+        <!-- ─── CARD 12: Fungsi Budaya Nasional ──────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-purple-500">
+          <h3 class="font-display font-bold text-purple-700 text-lg mb-3">
+            🎯 Fungsi Budaya Nasional
+          </h3>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>🪪 <strong>Jati diri bangsa</strong> – identitas yang membedakan Indonesia dari bangsa lain.</li>
+            <li>🤝 <strong>Pemersatu bangsa</strong> – menjadi titik temu di tengah keberagaman.</li>
+            <li>🌍 <strong>Daya tarik wisata</strong> – menarik wisatawan mancanegara.</li>
+            <li>🧭 <strong>Pengarah perkembangan zaman</strong> – memfilter pengaruh budaya asing agar sesuai nilai bangsa.</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD ESSAY 1: Tradisi Daerah ─────────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-fuchsia-500">
+          <h3 class="font-display font-bold text-fuchsia-700 text-lg mb-3">
+            🗺️ Contoh Tradisi Daerah & Asalnya
+          </h3>
+          <div class="grid grid-cols-1 gap-1.5 text-sm">
+            <div class="flex justify-between bg-fuchsia-50 rounded-lg px-3 py-1.5">
+              <span><strong>Lompat Batu (Fahombo)</strong></span><span class="text-slate-500">Nias</span>
+            </div>
+            <div class="flex justify-between bg-fuchsia-50 rounded-lg px-3 py-1.5">
+              <span><strong>Ngaben</strong></span><span class="text-slate-500">Bali</span>
+            </div>
+            <div class="flex justify-between bg-fuchsia-50 rounded-lg px-3 py-1.5">
+              <span><strong>Sintren</strong></span><span class="text-slate-500">Cirebon, Jabar</span>
+            </div>
+            <div class="flex justify-between bg-fuchsia-50 rounded-lg px-3 py-1.5">
+              <span><strong>Grebeg Maulud</strong></span><span class="text-slate-500">Yogyakarta</span>
+            </div>
+            <div class="flex justify-between bg-fuchsia-50 rounded-lg px-3 py-1.5">
+              <span><strong>Tabuik</strong></span><span class="text-slate-500">Pariaman, Sumbar</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ─── CARD ESSAY 2: Kebudayaan Nasional ────────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-sky-500">
+          <h3 class="font-display font-bold text-sky-700 text-lg mb-3">
+            🌐 Pengertian Kebudayaan Nasional
+          </h3>
+          <p class="text-sm text-slate-700">
+            Kebudayaan nasional adalah <strong>kebudayaan yang diakui sebagai identitas dan jati diri bangsa Indonesia</strong>,
+            bersumber dari puncak-puncak kebudayaan daerah yang ada di seluruh wilayah Indonesia, berlandaskan nilai-nilai Pancasila,
+            dan berkembang seiring kemajuan zaman tanpa meninggalkan akar tradisi.
+          </p>
+        </div>
+
+        <!-- ─── CARD ESSAY 3: Contoh Gotong Royong ───────────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-green-500">
+          <h3 class="font-display font-bold text-green-700 text-lg mb-3">
+            🌿 Contoh Gotong Royong
+          </h3>
+          <p class="text-sm font-semibold text-slate-600 mb-1">Di Sekolah:</p>
+          <ul class="text-sm text-slate-700 mb-2 space-y-1">
+            <li>📌 Piket kelas bersama setiap hari</li>
+            <li>📌 Kerja bakti membersihkan lingkungan sekolah</li>
+            <li>📌 Gotong royong menghias kelas saat HUT RI</li>
+          </ul>
+          <p class="text-sm font-semibold text-slate-600 mb-1">Di Masyarakat:</p>
+          <ul class="text-sm text-slate-700 space-y-1">
+            <li>🏘 Bersih desa / kerja bakti lingkungan RT/RW</li>
+            <li>🏘 Membangun/merenovasi pos ronda bersama</li>
+            <li>🏘 Membantu tetangga yang sedang punya hajatan</li>
+          </ul>
+        </div>
+
+        <!-- ─── CARD ESSAY 4: Cara Melestarikan Budaya ───────── -->
+        <div class="bg-white rounded-2xl shadow p-5 border-l-4 border-yellow-500 md:col-span-2">
+          <h3 class="font-display font-bold text-yellow-700 text-lg mb-3">
+            🛡️ Cara Melestarikan Budaya Indonesia
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-yellow-50 rounded-xl p-4">
+              <p class="font-bold text-yellow-800 mb-2">🎭 Culture Experience (Pengalaman Budaya)</p>
+              <ul class="text-sm text-slate-700 space-y-1">
+                <li>• Aktif berpartisipasi dalam upacara adat</li>
+                <li>• Belajar tari, musik, atau kesenian daerah</li>
+                <li>• Menggunakan pakaian tradisional pada acara khusus</li>
+                <li>• Mengikuti festival budaya dan pameran seni</li>
+              </ul>
+            </div>
+            <div class="bg-yellow-50 rounded-xl p-4">
+              <p class="font-bold text-yellow-800 mb-2">📚 Culture Knowledge (Pengetahuan Budaya)</p>
+              <ul class="text-sm text-slate-700 space-y-1">
+                <li>• Mempelajari sejarah dan makna tradisi daerah</li>
+                <li>• Mendokumentasikan budaya lokal (foto, video, tulisan)</li>
+                <li>• Memperkenalkan budaya daerah kepada orang lain</li>
+                <li>• Membaca buku/literatur tentang kearifan lokal</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end grid -->
+    </section>
+
+    <!-- =========================================================
+         TAB 2 – FLASHCARD INTERAKTIF
+    ========================================================= -->
+    <section id="tab-flashcard" class="fade-in hidden">
+
+      <h2 class="font-display text-2xl font-bold text-indigo-700 mb-2 flex items-center gap-2">
+        🃏 Flashcard Interaktif
+      </h2>
+      <p class="text-slate-500 text-sm mb-6">Klik kartu untuk membalik. Pelajari istilah & jawaban penting!</p>
+
+      <!-- Indikator nomor kartu -->
+      <p class="text-center text-slate-500 text-sm mb-3" id="card-indicator">Kartu 1 dari 12</p>
+
+      <!-- Scene Flashcard -->
+      <div class="card-scene" onclick="flipCard()">
+        <div class="card-inner" id="card-inner">
+          <div class="card-face card-front">
+            <p class="card-label">Istilah / Pertanyaan</p>
+            <p class="card-text" id="card-front-text">Apa itu Kearifan Lokal?</p>
+            <p class="text-indigo-200 text-xs mt-4">👆 Klik untuk lihat jawaban</p>
+          </div>
+          <div class="card-face card-back">
+            <p class="card-label">Jawaban</p>
+            <p class="card-text" id="card-back-text">Nilai-nilai kebijaksanaan yang tumbuh di suatu daerah dan mengandung kebaikan bagi kehidupan masyarakat setempat.</p>
+            <p class="text-emerald-200 text-xs mt-4">👆 Klik untuk balik lagi</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Navigasi -->
+      <div class="flex justify-center items-center gap-4 mt-6">
+        <button onclick="prevCard()"
+          class="bg-white border-2 border-indigo-500 text-indigo-600 font-bold px-6 py-2.5 rounded-xl hover:bg-indigo-50 transition flex items-center gap-2">
+          ← Sebelumnya
+        </button>
+        <button onclick="nextCard()"
+          class="bg-indigo-600 text-white font-bold px-6 py-2.5 rounded-xl hover:bg-indigo-700 transition flex items-center gap-2">
+          Berikutnya →
+        </button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mt-5 bg-slate-200 rounded-full h-2 max-w-xs mx-auto">
+        <div id="fc-progress" class="h-2 bg-indigo-500 rounded-full transition-all duration-300" style="width:8.33%"></div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         TAB 3 – LATIHAN SOAL
+    ========================================================= -->
+    <section id="tab-latihan" class="fade-in hidden">
+
+      <h2 class="font-display text-2xl font-bold text-indigo-700 mb-6 flex items-center gap-2">
+        ✏️ Latihan Soal – Bab 4
+      </h2>
+
+      <!-- ── BAGIAN A: PILIHAN GANDA ─────────────────────────── -->
+      <div class="mb-3 flex items-center gap-3">
+        <span class="badge bg-indigo-600 text-white text-sm px-3 py-1">Pilihan Ganda</span>
+        <span class="text-slate-500 text-sm">15 Soal</span>
+      </div>
+
+      <div id="pg-container" class="space-y-5 mb-10"></div>
+
+      <!-- Skor Pilihan Ganda -->
+      <div id="score-section" class="hidden bg-white rounded-2xl shadow-lg p-6 mb-10 text-center border-t-4 border-indigo-500">
+        <h3 class="font-display text-xl font-bold text-indigo-700 mb-4">🏆 Hasil Kuis Pilihan Ganda</h3>
+        <div class="flex justify-center mb-4">
+          <div class="score-ring-wrap">
+            <svg width="110" height="110" viewBox="0 0 110 110">
+              <circle cx="55" cy="55" r="48" fill="none" stroke="#e0e7ff" stroke-width="10"/>
+              <circle id="score-circle" cx="55" cy="55" r="48" fill="none" stroke="#4f46e5"
+                stroke-width="10" stroke-linecap="round"
+                stroke-dasharray="301.59" stroke-dashoffset="301.59"
+                style="transition: stroke-dashoffset 1s ease"/>
+            </svg>
+            <div class="score-ring-text">
+              <span id="score-num" class="text-3xl font-extrabold text-indigo-700">0</span>
+              <span class="text-xs text-slate-500">dari 15</span>
+            </div>
+          </div>
+        </div>
+        <p id="score-msg" class="text-slate-600 font-semibold text-lg mb-4"></p>
+        <button onclick="resetQuiz()"
+          class="bg-indigo-600 text-white font-bold px-6 py-2.5 rounded-xl hover:bg-indigo-700 transition">
+          🔄 Ulangi Kuis
+        </button>
+      </div>
+
+      <!-- ── BAGIAN B: ESSAY ────────────────────────────────── -->
+      <div class="mb-3 flex items-center gap-3">
+        <span class="badge bg-emerald-600 text-white text-sm px-3 py-1">Essay</span>
+        <span class="text-slate-500 text-sm">4 Soal</span>
+      </div>
+
+      <div id="essay-container" class="space-y-5"></div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-slate-400 text-xs mt-4">
+    ASAT PKN Kelas 8 &mdash; Media Pembelajaran Interaktif &copy; 2025 &nbsp;|&nbsp; Kurikulum Merdeka
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT UTAMA
+  ============================================================ -->
+  <script>
+    // ============================================================
+    // DATA: FLASHCARDS (12 kartu)
+    // ============================================================
+    const FLASHCARDS = [
+      {
+        q: "Apa itu Kearifan Lokal?",
+        a: "Nilai-nilai kebijaksanaan yang tumbuh di suatu daerah dan mengandung kebaikan bagi kehidupan masyarakat setempat."
+      },
+      {
+        q: "Apa ciri khas budaya nasional Indonesia?",
+        a: "Mencerminkan nilai luhur bangsa, menjadi kepribadian nasional, dan berperan sebagai pemersatu bangsa."
+      },
+      {
+        q: "Mengapa Bahasa Melayu dipilih menjadi Bahasa Indonesia?",
+        a: "Karena sudah menjadi lingua franca, memiliki sistem bahasa yang sederhana, dan diterima sukarela oleh berbagai suku."
+      },
+      {
+        q: "Apa itu Tedhak Siten?",
+        a: "Upacara adat Jawa untuk bayi yang pertama kali menginjak tanah (usia ±7 bulan), sebagai doa agar tumbuh mandiri dan bahagia."
+      },
+      {
+        q: "Apa itu upacara Ngaben?",
+        a: "Upacara pembakaran jenazah (kremasi) dalam tradisi Hindu Bali, bertujuan agar arwah mencapai moksa (kebahagiaan tertinggi)."
+      },
+      {
+        q: "Apa nama lain gotong royong di Gorontalo?",
+        a: "Huyula."
+      },
+      {
+        q: "Apa nama lain gotong royong di Bangka Belitung?",
+        a: "Nganggung."
+      },
+      {
+        q: "Apa isi peribahasa 'Bulat air karena pembuluh, bulat kata karena mufakat'?",
+        a: "Keputusan terbaik dicapai melalui musyawarah untuk mufakat (kesepakatan bersama)."
+      },
+      {
+        q: "Menurut Ki Hajar Dewantara, apa itu kebudayaan nasional?",
+        a: "Puncak-puncak kebudayaan daerah yang ada di seluruh Indonesia."
+      },
+      {
+        q: "Apa isi Pasal 32 Ayat 1 UUD 1945?",
+        a: "Negara memajukan kebudayaan nasional dengan menjamin kebebasan masyarakat dalam memelihara dan mengembangkan nilai-nilai budayanya."
+      },
+      {
+        q: "Sebutkan 4 fungsi Budaya Nasional!",
+        a: "Jati diri bangsa, pemersatu bangsa, daya tarik wisata, dan pengarah perkembangan zaman."
+      },
+      {
+        q: "Apa perbedaan Culture Experience dan Culture Knowledge?",
+        a: "Culture Experience: berpartisipasi langsung dalam kegiatan budaya. Culture Knowledge: mempelajari dan mendokumentasikan budaya secara akademis/literatur."
+      },
+    ];
+
+    // ============================================================
+    // DATA: SOAL PILIHAN GANDA (15 soal)
+    // ============================================================
+    const PG_SOAL = [
+      {
+        soal: "Berikut ini yang merupakan ciri khas budaya nasional Indonesia adalah…",
+        opsi: [
+          "Hanya diwariskan kepada kalangan bangsawan saja",
+          "Mencerminkan nilai luhur bangsa dan menjadi pemersatu",
+          "Selalu mengikuti tren budaya asing tanpa filter",
+          "Hanya berlaku di satu suku atau daerah tertentu"
+        ],
+        jawaban: 1
+      },
+      {
+        soal: "Nilai-nilai kebijaksanaan yang tumbuh dan berkembang di suatu daerah serta mengandung kebaikan bagi masyarakat setempat disebut…",
+        opsi: ["Tradisi", "Budaya", "Kearifan Lokal", "Norma Adat"],
+        jawaban: 2
+      },
+      {
+        soal: "Salah satu alasan bahasa Melayu diangkat menjadi bahasa Indonesia adalah karena…",
+        opsi: [
+          "Bahasa Melayu adalah bahasa suku terbesar di Indonesia",
+          "Bahasa Melayu sudah menjadi lingua franca antarsuku di Nusantara",
+          "Pemerintah Belanda mewajibkan penggunaan bahasa Melayu",
+          "Bahasa Melayu memiliki kosakata paling banyak di Asia"
+        ],
+        jawaban: 1
+      },
+      {
+        soal: "Ritual adat Jawa berupa upacara turun tanah untuk bayi yang baru pertama kali menginjak bumi disebut…",
+        opsi: ["Slametan", "Tedhak Siten", "Tingkeban", "Midodareni"],
+        jawaban: 1
+      },
+      {
+        soal: "Upacara pembakaran jenazah dalam tradisi Hindu Bali yang bertujuan agar arwah mencapai moksa adalah…",
+        opsi: ["Melasti", "Nyepi", "Ngaben", "Galungan"],
+        jawaban: 2
+      },
+      {
+        soal: "Tradisi gotong royong yang dikenal dengan nama 'Huyula' berasal dari daerah…",
+        opsi: ["Bangka Belitung", "Mandailing Natal", "Gorontalo", "Sulawesi Selatan"],
+        jawaban: 2
+      },
+      {
+        soal: "Tradisi gotong royong masyarakat Jawa yang dilakukan saat seseorang membutuhkan bantuan (misalnya membangun rumah) disebut…",
+        opsi: ["Nganggung", "Marsialapari", "Huyula", "Sambatan"],
+        jawaban: 3
+      },
+      {
+        soal: "Peribahasa 'Bulat air karena pembuluh, bulat kata karena mufakat' mencerminkan sistem pengambilan keputusan melalui…",
+        opsi: ["Voting terbanyak", "Musyawarah untuk mufakat", "Keputusan ketua saja", "Undian/lotere"],
+        jawaban: 1
+      },
+      {
+        soal: "Menurut Ki Hajar Dewantara, kebudayaan nasional Indonesia merupakan…",
+        opsi: [
+          "Budaya yang diserap dari negara-negara maju",
+          "Budaya yang hanya berasal dari Jawa dan Bali",
+          "Puncak-puncak kebudayaan daerah di seluruh Indonesia",
+          "Budaya yang ditetapkan oleh pemerintah pusat saja"
+        ],
+        jawaban: 2
+      },
+      {
+        soal: "Pasal UUD 1945 yang mengatur tentang pemajuan dan pemeliharaan kebudayaan nasional adalah…",
+        opsi: ["Pasal 28 Ayat 1", "Pasal 30 Ayat 2", "Pasal 32 Ayat 1 dan 2", "Pasal 34 Ayat 1"],
+        jawaban: 2
+      },
+      {
+        soal: "Berdasarkan UU No. 5 Tahun 2017 Pasal 1 Ayat (3), Pemajuan Kebudayaan dilakukan melalui…",
+        opsi: [
+          "Perlindungan, pengembangan, pemanfaatan, dan pembinaan",
+          "Ekspor, impor, promosi, dan distribusi",
+          "Penelitian, penerbitan, pameran, dan festival",
+          "Pembelajaran, evaluasi, sertifikasi, dan kompetisi"
+        ],
+        jawaban: 0
+      },
+      {
+        soal: "Salah satu fungsi budaya nasional adalah sebagai 'daya tarik wisata'. Maksudnya adalah…",
+        opsi: [
+          "Budaya Indonesia bisa dijual kepada negara lain",
+          "Keunikan budaya Indonesia menarik minat wisatawan mancanegara untuk berkunjung",
+          "Budaya Indonesia harus diubah agar sesuai selera wisatawan",
+          "Wisatawan boleh membawa pulang artefak budaya Indonesia"
+        ],
+        jawaban: 1
+      },
+      {
+        soal: "Tradisi gotong royong masyarakat Mandailing (Sumatera Utara) disebut…",
+        opsi: ["Mapalus", "Huyula", "Marsialapari", "Nganggung"],
+        jawaban: 2
+      },
+      {
+        soal: "Upacara Melasti dalam tradisi Hindu dilakukan dengan tujuan…",
+        opsi: [
+          "Membakar jenazah agar arwah mencapai moksa",
+          "Menyucikan diri dan benda-benda sakral di laut atau sumber air",
+          "Merayakan tahun baru dengan berdiam diri selama sehari",
+          "Menyambut musim panen dengan pesta besar"
+        ],
+        jawaban: 1
+      },
+      {
+        soal: "Hubungan antara budaya daerah dan budaya nasional yang paling tepat adalah…",
+        opsi: [
+          "Budaya daerah harus dihapus demi keseragaman nasional",
+          "Budaya nasional menggantikan dan menghilangkan budaya daerah",
+          "Budaya daerah adalah akar dan penopang budaya nasional",
+          "Budaya daerah dan nasional tidak memiliki kaitan sama sekali"
+        ],
+        jawaban: 2
+      },
+    ];
+
+    // ============================================================
+    // DATA: SOAL ESSAY (4 soal)
+    // ============================================================
+    const ESSAY_SOAL = [
+      {
+        no: 1,
+        soal: "Sebutkan 3 (tiga) tradisi daerah beserta asal daerahnya!",
+        kunci: `<strong>Contoh jawaban:</strong>
+        <ol class="list-decimal ml-5 space-y-1 mt-1">
+          <li><strong>Lompat Batu (Fahombo)</strong> – tradisi pemuda Nias (Sumatera Utara) yang melompati tumpukan batu setinggi ±2 meter sebagai simbol kedewasaan.</li>
+          <li><strong>Ngaben</strong> – upacara kremasi jenazah masyarakat Hindu Bali agar arwah mencapai moksa.</li>
+          <li><strong>Sintren</strong> – seni pertunjukan magis/ritual dari Cirebon (Jawa Barat) yang menampilkan penari perempuan yang dirasuki roh leluhur.</li>
+        </ol>`
+      },
+      {
+        no: 2,
+        soal: "Jelaskan pengertian Kebudayaan Nasional!",
+        kunci: `<strong>Kunci Jawaban:</strong><br/>
+        Kebudayaan nasional adalah kebudayaan yang diakui sebagai <strong>identitas dan jati diri bangsa Indonesia</strong>, bersumber dari puncak-puncak kebudayaan daerah yang ada di seluruh wilayah Indonesia, berlandaskan nilai-nilai Pancasila, serta berkembang seiring kemajuan zaman tanpa meninggalkan akar tradisi. Menurut Ki Hajar Dewantara, kebudayaan nasional adalah <em>"puncak-puncak kebudayaan daerah"</em>.`
+      },
+      {
+        no: 3,
+        soal: "Berikan 2 (dua) contoh gotong royong di lingkungan sekolah dan 2 contoh di lingkungan masyarakat!",
+        kunci: `<strong>Kunci Jawaban:</strong>
+        <p class="mt-1 font-semibold">Di Sekolah:</p>
+        <ol class="list-decimal ml-5 space-y-1">
+          <li>Piket kelas bersama setiap hari (menyapu, mengepel, menghapus papan tulis).</li>
+          <li>Kerja bakti membersihkan halaman dan lingkungan sekolah setiap Jumat/Sabtu.</li>
+        </ol>
+        <p class="mt-2 font-semibold">Di Masyarakat:</p>
+        <ol class="list-decimal ml-5 space-y-1">
+          <li>Bersih desa/kerja bakti membersihkan saluran air dan jalan di lingkungan RT/RW.</li>
+          <li>Membangun atau merenovasi pos ronda/balai desa secara bersama-sama.</li>
+        </ol>`
+      },
+      {
+        no: 4,
+        soal: "Jelaskan dua cara melestarikan budaya Indonesia, yaitu melalui Culture Experience dan Culture Knowledge! Berikan masing-masing 1 contoh!",
+        kunci: `<strong>Kunci Jawaban:</strong>
+        <p class="mt-1"><strong>1. Culture Experience (Pengalaman Budaya)</strong><br/>
+        Melestarikan budaya dengan cara <em>langsung berpartisipasi</em> dalam kegiatan budaya.<br/>
+        <strong>Contoh:</strong> Aktif mengikuti latihan tari tradisional daerah (misalnya tari Saman, tari Kecak, atau tari Piring) dan tampil dalam pertunjukan budaya.</p>
+        <p class="mt-2"><strong>2. Culture Knowledge (Pengetahuan Budaya)</strong><br/>
+        Melestarikan budaya dengan cara <em>mempelajari dan mendokumentasikan</em> kebudayaan secara mendalam.<br/>
+        <strong>Contoh:</strong> Menulis artikel atau membuat video dokumenter tentang upacara adat daerah tertentu dan menyebarkannya melalui media sosial agar dikenal luas.</p>`
+      },
+    ];
+
+    // ============================================================
+    // NAVIGASI TAB
+    // ============================================================
+    function switchTab(tab) {
+      const tabs = ['materi', 'flashcard', 'latihan'];
+      tabs.forEach(t => {
+        const section = document.getElementById('tab-' + t);
+        const btn     = document.getElementById('btn-' + t);
+        if (t === tab) {
+          section.classList.remove('hidden');
+          section.classList.add('fade-in');
+          btn.classList.add('active');
+        } else {
+          section.classList.add('hidden');
+          section.classList.remove('fade-in');
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // ============================================================
+    // FLASHCARD LOGIC
+    // ============================================================
+    let currentCard = 0;
+    let isFlipped    = false;
+
+    function renderCard() {
+      const fc   = FLASHCARDS[currentCard];
+      const inner = document.getElementById('card-inner');
+      document.getElementById('card-front-text').textContent = fc.q;
+      document.getElementById('card-back-text').textContent  = fc.a;
+      document.getElementById('card-indicator').textContent  =
+        `Kartu ${currentCard + 1} dari ${FLASHCARDS.length}`;
+      // Reset flip
+      isFlipped = false;
+      inner.classList.remove('flipped');
+      // Progress bar
+      const pct = ((currentCard + 1) / FLASHCARDS.length) * 100;
+      document.getElementById('fc-progress').style.width = pct + '%';
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById('card-inner').classList.toggle('flipped', isFlipped);
+    }
+
+    function nextCard() {
+      currentCard = (currentCard + 1) % FLASHCARDS.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      currentCard = (currentCard - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      renderCard();
+    }
+
+    // Init flashcard
+    renderCard();
+
+    // ============================================================
+    // QUIZ PILIHAN GANDA – BUILD DOM
+    // ============================================================
+    let pgScore    = 0;
+    let pgAnswered = 0;
+    const pgTotal  = PG_SOAL.length;
+
+    function buildPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      PG_SOAL.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow p-5';
+        card.id = 'pg-' + idx;
+
+        const soalEl = document.createElement('p');
+        soalEl.className = 'font-bold text-slate-800 mb-3 text-sm md:text-base';
+        soalEl.innerHTML = `<span class="text-indigo-500 font-extrabold">${idx + 1}.</span> ${item.soal}`;
+        card.appendChild(soalEl);
+
+        const opsiWrap = document.createElement('div');
+        opsiWrap.className = 'space-y-2';
+
+        const labels = ['A', 'B', 'C', 'D'];
+        item.opsi.forEach((opsi, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'quiz-option w-full text-left text-sm';
+          btn.id = `pg-${idx}-opt-${oi}`;
+          btn.innerHTML = `<span class="inline-block w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 text-xs font-extrabold flex items-center justify-center flex-shrink-0">${labels[oi]}</span> ${opsi}`;
+          btn.onclick = () => answerPG(idx, oi);
+          opsiWrap.appendChild(btn);
+        });
+
+        card.appendChild(opsiWrap);
+        container.appendChild(card);
+      });
+    }
+
+    function answerPG(qIdx, chosenIdx) {
+      const item    = PG_SOAL[qIdx];
+      const correct = item.jawaban;
+      const labels  = ['A', 'B', 'C', 'D'];
+
+      // Disable all options for this question
+      for (let i = 0; i < item.opsi.length; i++) {
+        const btn = document.getElementById(`pg-${qIdx}-opt-${i}`);
+        btn.classList.add('disabled');
+        btn.onclick = null;
+      }
+
+      // Color correct and wrong
+      const chosenBtn  = document.getElementById(`pg-${qIdx}-opt-${chosenIdx}`);
+      const correctBtn = document.getElementById(`pg-${qIdx}-opt-${correct}`);
+
+      if (chosenIdx === correct) {
+        chosenBtn.classList.add('correct');
+        pgScore++;
+      } else {
+        chosenBtn.classList.add('wrong');
+        correctBtn.classList.add('correct');
+      }
+
+      pgAnswered++;
+      if (pgAnswered === pgTotal) showScore();
+    }
+
+    function showScore() {
+      const scoreSection = document.getElementById('score-section');
+      scoreSection.classList.remove('hidden');
+      scoreSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      document.getElementById('score-num').textContent = pgScore;
+
+      // Animate ring
+      const circle = document.getElementById('score-circle');
+      const circumference = 2 * Math.PI * 48; // ≈ 301.59
+      const offset = circumference - (pgScore / pgTotal) * circumference;
+      setTimeout(() => {
+        circle.style.strokeDashoffset = offset;
+      }, 300);
+
+      // Pesan
+      let msg = '';
+      const pct = (pgScore / pgTotal) * 100;
+      if (pct === 100)       msg = '🎉 Sempurna! Luar biasa!';
+      else if (pct >= 80)    msg = '😊 Bagus sekali! Terus semangat!';
+      else if (pct >= 60)    msg = '🙂 Cukup baik, perlu sedikit belajar lagi.';
+      else                   msg = '📖 Yuk ulangi materi dan coba lagi!';
+      document.getElementById('score-msg').textContent = msg;
+    }
+
+    function resetQuiz() {
+      pgScore    = 0;
+      pgAnswered = 0;
+      document.getElementById('score-section').classList.add('hidden');
+      buildPG();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ============================================================
+    // ESSAY – BUILD DOM
+    // ============================================================
+    function buildEssay() {
+      const container = document.getElementById('essay-container');
+      ESSAY_SOAL.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow p-5';
+
+        card.innerHTML = `
+          <p class="font-bold text-slate-800 mb-3 text-sm md:text-base">
+            <span class="text-emerald-600 font-extrabold">${item.no}.</span> ${item.soal}
+          </p>
+          <button onclick="toggleEssay(${item.no})"
+            id="essay-btn-${item.no}"
+            class="text-sm bg-emerald-600 text-white font-bold px-4 py-2 rounded-xl hover:bg-emerald-700 transition flex items-center gap-2">
+            👁️ Lihat Kunci Jawaban
+          </button>
+          <div id="essay-ans-${item.no}" class="essay-answer mt-3 bg-emerald-50 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+            ${item.kunci}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleEssay(no) {
+      const ansDiv = document.getElementById('essay-ans-' + no);
+      const btn    = document.getElementById('essay-btn-' + no);
+      const isOpen = ansDiv.classList.contains('open');
+      ansDiv.classList.toggle('open', !isOpen);
+      btn.innerHTML = isOpen
+        ? '👁️ Lihat Kunci Jawaban'
+        : '🙈 Sembunyikan Jawaban';
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    buildPG();
+    buildEssay();
+
+  </script>
+</body>
+</html>
